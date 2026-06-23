@@ -1,0 +1,14 @@
+[project]
+name = "marketing"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "crewai>=1.14.4",
+    "fastapi>=0.136.1",
+    "litellm>=1.83.0",
+    "python-dotenv>=1.2.2",
+    "python-multipart>=0.0.28",
+    "uvicorn>=0.46.0",
+]

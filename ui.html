@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Marketing Agent - DEVENV Tech</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --bg: #0e0f11;
+      --surface: #16181c;
+      --surface2: #1e2126;
+      --surface3: #262b32;
+      --border: #2a2f38;
+      --border2: #353c47;
+      --text: #e8eaf0;
+      --muted: #7a8394;
+      --hint: #454e5c;
+      --blue: #3b82f6;
+      --blue-dim: #1d3a6e;
+      --blue-glow: rgba(59, 130, 246, .18);
+      --green: #22c55e;
+      --green-dim: #14532d;
+      --red: #f87171;
+      --red-dim: #7f1d1d;
+      --amber: #fbbf24;
+      --amber-dim: #78350f;
+      --radius: 12px;
+      --radius-sm: 7px;
+      --font: 'DM Sans', sans-serif;
+      --mono: 'DM Mono', monospace;
+    }
+
+    :root.light {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface2: #f0f1f3;
+      --surface3: #e4e6ea;
+      --border: #dde0e6;
+      --border2: #c8ccd4;
+      --text: #111317;
+      --muted: #5a6272;
+      --hint: #9ba3b2;
+      --blue: #1d6fe8;
+      --blue-dim: #dbeafe;
+      --blue-glow: rgba(29, 111, 232, .12);
+      --green: #16a34a;
+      --green-dim: #dcfce7;
+      --red: #dc2626;
+      --red-dim: #fee2e2;
+      --amber: #d97706;
+      --amber-dim: #fef3c7;
+    }
+
+    body,
+    header,
+    .sidebar,
+    .sidebar-section,
+    .field input,
+    .field select,
+    .drop-zone,
+    .file-item,
+    .log-box,
+    .post-card,
+    .tabs,
+    .tab,
+    .status-pill,
+    .auto-badge,
+    .copy-btn,
+    .post-btn,
+    .published-toast {
+      transition: background .2s, border-color .2s, color .2s, box-shadow .2s;
+    }
+
+
+    .theme-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border2);
+      background: var(--surface2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: background .2s, border-color .2s, color .2s;
+      flex-shrink: 0;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface3);
+      color: var(--text)
+    }
+
+    .theme-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0
+    }
+
+    .theme-btn .icon-moon {
+      display: block
+    }
+
+    .theme-btn .icon-sun {
+      display: none
+    }
+
+    :root.light .theme-btn .icon-moon {
+      display: none
+    }
+
+    :root.light .theme-btn .icon-sun {
+      display: block
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden
+    }
+
+    /* ── Header ─────────────────────────────────────────────────── */
+    header {
+      height: 52px;
+      padding: 0 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0A66C2, #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo svg {
+      width: 17px;
+      height: 17px;
+      fill: #fff
+    }
+
+    .app-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -.01em
+    }
+
+    .app-sub {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .header-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    /* Auto-post toggle */
+    .auto-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .auto-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500
+    }
+
+    .toggle {
+      position: relative;
+      width: 38px;
+      height: 22px;
+      cursor: pointer
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0
+    }
+
+    .track {
+      position: absolute;
+      inset: 0;
+      border-radius: 99px;
+      background: var(--surface3);
+      border: 1px solid var(--border2);
+      transition: background .2s, border-color .2s;
+    }
+
+    .thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: transform .2s, background .2s;
+    }
+
+    .toggle input:checked~.track {
+      background: var(--blue-dim);
+      border-color: var(--blue)
+    }
+
+    .toggle input:checked~.track .thumb {
+      transform: translateX(16px);
+      background: var(--blue)
+    }
+
+    .auto-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--surface3);
+      color: var(--muted);
+      border: 1px solid var(--border2);
+      transition: all .2s;
+    }
+
+    .auto-badge.on {
+      background: var(--blue-dim);
+      color: var(--blue);
+      border-color: var(--blue)
+    }
+
+    /* Status badge */
+    .status-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-pill.show {
+      display: flex
+    }
+
+    .status-pill.running {
+      background: var(--blue-dim);
+      color: var(--blue)
+    }
+
+    .status-pill.done {
+      background: var(--green-dim);
+      color: var(--green)
+    }
+
+    .status-pill.error {
+      background: var(--red-dim);
+      color: var(--red)
+    }
+
+    .pill-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor
+    }
+
+    .pill-dot.pulse {
+      animation: pulse .9s infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .25
+      }
+    }
+
+    /* ── Layout ─────────────────────────────────────────────────── */
+    .layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      flex: 1;
+      overflow: hidden;
+      height: calc(100vh - 52px);
+    }
+
+    /* ── Sidebar ─────────────────────────────────────────────────── */
+    .sidebar {
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      height: 100%;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 4px
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: var(--border2);
+      border-radius: 99px
+    }
+
+    .sidebar::-webkit-scrollbar-thumb:hover {
+      background: var(--muted)
+    }
+
+    .sidebar-section {
+      padding: 1.1rem 1.1rem .6rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0
+    }
+
+    .sidebar-footer {
+      padding: 1rem 1.1rem;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--hint);
+      margin-bottom: .75rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: .75rem
+    }
+
+    .field:last-child {
+      margin-bottom: 0
+    }
+
+    .field label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-sm);
+      background: var(--surface2);
+      color: var(--text);
+      font-size: 13px;
+      font-family: var(--font);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-glow);
+    }
+
+    .field select option {
+      background: var(--surface2)
+    }
+
+    /* Length slider */
+    .len-row {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .len-row input[type=range] {
+      flex: 1;
+      accent-color: var(--blue);
+      height: 3px
+    }
+
+    .len-val {
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 30px;
+      text-align: right;
+      font-family: var(--mono);
+      color: var(--blue)
+    }
+
+    /* ── Drop zone ───────────────────────────────────────────────── */
+    .drop-zone {
+      border: 1.5px dashed var(--border2);
+      border-radius: var(--radius);
+      padding: 1.25rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      background: var(--surface2);
+      margin-bottom: .75rem;
+      position: relative;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.drag-over {
+      border-color: var(--blue);
+      background: var(--blue-glow);
+    }
+
+    .drop-zone input[type=file] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .drop-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto .5rem;
+    }
+
+    .drop-icon svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--muted)
+    }
+
+    .drop-text {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5
+    }
+
+    .drop-text strong {
+      color: var(--blue);
+      font-weight: 600
+    }
+
+    .drop-types {
+      font-size: 10px;
+      color: var(--hint);
+      margin-top: 3px
+    }
+
+    /* File list */
+    .file-list-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .file-search-row {
+      position: relative
+    }
+
+    .file-search-row svg {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 13px;
+      height: 13px;
+      stroke: var(--hint);
+      pointer-events: none
+    }
+
+    .file-search {
+      width: 100%;
+      padding: 6px 10px 6px 28px;
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-sm);
+      background: var(--surface2);
+      color: var(--text);
+      font-size: 12px;
+      font-family: var(--font);
+      outline: none;
+    }
+
+    .file-search:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px var(--blue-glow)
+    }
+
+    .file-search::placeholder {
+      color: var(--hint)
+    }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 160px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .file-list::-webkit-scrollbar {
+      width: 4px
+    }
+
+    .file-list::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    .file-list::-webkit-scrollbar-thumb {
+      background: var(--border2);
+      border-radius: 99px
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all .15s;
+      font-size: 12px;
+      background: var(--surface2);
+      flex-shrink: 0;
+    }
+
+    .file-item:hover {
+      border-color: var(--border2);
+      background: var(--surface3)
+    }
+
+    .file-item.selected {
+      border-color: var(--blue);
+      background: var(--blue-dim);
+      color: var(--text);
+    }
+
+    .file-item-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background: var(--surface3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .file-item-icon svg {
+      width: 12px;
+      height: 12px;
+      stroke: var(--muted)
+    }
+
+    .file-item.selected .file-item-icon {
+      background: rgba(59, 130, 246, .25)
+    }
+
+    .file-item.selected .file-item-icon svg {
+      stroke: var(--blue)
+    }
+
+    .file-name {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500
+    }
+
+    .file-size {
+      font-size: 10px;
+      color: var(--hint);
+      font-family: var(--mono)
+    }
+
+    .no-files {
+      font-size: 12px;
+      color: var(--hint);
+      text-align: center;
+      padding: .5rem 0
+    }
+
+    .upload-status {
+      font-size: 11px;
+      color: var(--green);
+      margin-top: 4px;
+      min-height: 16px
+    }
+
+    /* ── Emoji picker ────────────────────────────────────────────── */
+    .emoji-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px
+    }
+
+    .emoji-chip {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border2);
+      background: var(--surface2);
+      cursor: pointer;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .emoji-chip:hover {
+      background: var(--surface3);
+      border-color: var(--border2);
+      transform: scale(1.12)
+    }
+
+    .emoji-chip.selected {
+      border-color: var(--blue);
+      background: var(--blue-dim);
+      transform: scale(1.08)
+    }
+
+    .emoji-hint {
+      font-size: 10px;
+      color: var(--hint);
+      margin-top: 4px
+    }
+
+    /* ── Generate button ─────────────────────────────────────────── */
+    .gen-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: opacity .15s, transform .1s;
+    }
+
+    .gen-btn:hover:not(:disabled) {
+      opacity: .9
+    }
+
+    .gen-btn:active:not(:disabled) {
+      transform: scale(.98)
+    }
+
+    .gen-btn:disabled {
+      opacity: .4;
+      cursor: not-allowed
+    }
+
+    .spinner {
+      width: 13px;
+      height: 13px;
+      border: 2px solid rgba(255, 255, 255, .25);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    /* ── Main panel ──────────────────────────────────────────────── */
+    .main {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg)
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .tab {
+      padding: .75rem 1rem;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color .15s;
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .tab.active {
+      color: var(--text);
+      border-bottom-color: var(--blue)
+    }
+
+    .tab svg {
+      width: 14px;
+      height: 14px
+    }
+
+    .panels {
+      flex: 1;
+      overflow: hidden;
+      position: relative
+    }
+
+    .panel {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column
+    }
+
+    .panel.active {
+      display: flex
+    }
+
+    /* ── Log panel ───────────────────────────────────────────────── */
+    #panel-log {
+      padding: 1.25rem;
+      gap: .75rem
+    }
+
+    .log-box {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.8;
+      overflow-y: auto;
+      min-height: 200px;
+    }
+
+    .log-row {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      padding: 1px 0
+    }
+
+    .ltag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .ltag-agent {
+      background: var(--blue-dim);
+      color: var(--blue)
+    }
+
+    .ltag-tool {
+      background: var(--green-dim);
+      color: var(--green)
+    }
+
+    .ltag-info {
+      background: var(--surface3);
+      color: var(--muted)
+    }
+
+    .ltag-done {
+      background: var(--green-dim);
+      color: var(--green)
+    }
+
+    .ltag-err {
+      background: var(--red-dim);
+      color: var(--red)
+    }
+
+    .ltext {
+      flex: 1;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: var(--text)
+    }
+
+    .log-empty {
+      color: var(--hint);
+      font-size: 13px;
+      padding: .5rem 0
+    }
+
+    /* ── Post panel ──────────────────────────────────────────────── */
+    #panel-post {
+      padding: 1.25rem;
+      gap: 1rem
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0A66C2, #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-family: var(--font);
+    }
+
+    .post-name {
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    .post-time {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .post-body {
+      font-size: 14px;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      color: var(--text);
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .post-footer {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-top: 1rem;
+      padding-top: .75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .post-act {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      transition: background .15s;
+    }
+
+    .post-act:hover {
+      background: var(--surface2)
+    }
+
+    .post-act svg {
+      width: 14px;
+      height: 14px
+    }
+
+    .action-row {
+      display: flex;
+      gap: .6rem;
+      align-items: center;
+      margin-left: auto
+    }
+
+    .copy-btn,
+    .post-btn,
+    .edit-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all .15s;
+      border: 1px solid;
+    }
+
+    .copy-btn {
+      background: var(--surface2);
+      color: var(--text);
+      border-color: var(--border2);
+    }
+
+    .copy-btn:hover {
+      background: var(--surface3)
+    }
+
+    .post-btn {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .post-btn:hover:not(:disabled) {
+      opacity: .88
+    }
+
+    .post-btn:disabled {
+      opacity: .35;
+      cursor: not-allowed
+    }
+
+    .post-btn svg,
+    .copy-btn svg,
+    .edit-btn svg {
+      width: 13px;
+      height: 13px
+    }
+
+    .edit-btn {
+      background: var(--surface2);
+      color: var(--text);
+      border-color: var(--border2);
+    }
+
+    .edit-btn:hover {
+      background: var(--surface3)
+    }
+
+    .edit-btn.active {
+      background: var(--amber-dim);
+      color: var(--amber);
+      border-color: var(--amber)
+    }
+
+    /* Edit textarea */
+    .post-edit-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem
+    }
+
+    .post-edit-wrap.show {
+      display: flex
+    }
+
+    .post-textarea {
+      width: 100%;
+      min-height: 180px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border2);
+      border-radius: var(--radius-sm);
+      background: var(--surface2);
+      color: var(--text);
+      font-size: 13px;
+      font-family: var(--font);
+      line-height: 1.75;
+      resize: vertical;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+
+    .post-textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-glow)
+    }
+
+    .edit-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .char-count {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono)
+    }
+
+    .char-count.over {
+      color: var(--red)
+    }
+
+    .edit-actions {
+      display: flex;
+      gap: 6px
+    }
+
+    .save-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font);
+      background: var(--green);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: opacity .15s;
+    }
+
+    .save-btn:hover {
+      opacity: .88
+    }
+
+    .cancel-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font);
+      background: var(--surface2);
+      color: var(--muted);
+      border: 1px solid var(--border2);
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .cancel-btn:hover {
+      background: var(--surface3)
+    }
+
+    .post-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--hint);
+      font-size: 13px;
+      padding: 3rem 0;
+    }
+
+    .post-empty svg {
+      width: 36px;
+      height: 36px;
+      opacity: .3
+    }
+
+    .published-toast {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-dim);
+      border: 1px solid var(--green);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .published-toast.show {
+      display: flex
+    }
+
+    .published-toast svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0
+    }
+
+    .settings-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .settings-modal.show {
+      display: flex;
+    }
+
+    .settings-card {
+      width: 700px;
+      max-height: 90vh;
+      overflow: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.2rem;
+    }
+
+    .settings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .settings-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .settings-body textarea {
+      min-height: 80px;
+      resize: vertical;
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border2);
+      background: var(--surface2);
+      color: var(--text);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .save-settings-btn {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .settings-footer {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M20.47 2H3.53A1.45 1.45 0 0 0 2 3.43V20.57A1.45 1.45 0 0 0 3.53 22H20.47A1.45 1.45 0 0 0 22 20.57V3.43A1.45 1.45 0 0 0 20.47 2zM8.09 18.74H5.3V9.86h2.79v8.88zM6.7 8.63a1.62 1.62 0 1 1 0-3.24 1.62 1.62 0 0 1 0 3.24zm12 10.11h-2.78v-4.32c0-1.03-.02-2.36-1.44-2.36-1.44 0-1.66 1.12-1.66 2.28v4.4h-2.78V9.86h2.67v1.21h.04a2.93 2.93 0 0 1 2.64-1.45c2.82 0 3.34 1.86 3.34 4.28v4.84z" />
+      </svg>
+    </div>
+    <div>
+      <div class="app-title">Marketing Agent - DEVENV Tech</div>
+    </div>
+    <div class="header-right">
+      <div class="auto-wrap">
+        <span class="auto-label">Auto Post</span>
+        <label class="toggle" title="When ON, post goes live automatically after generation">
+          <input type="checkbox" id="autoToggle" onchange="onAutoToggle()" />
+          <div class="track">
+            <div class="thumb"></div>
+          </div>
+        </label>
+        <span class="auto-badge" id="autoBadge">OFF</span>
+      </div>
+      <div class="status-pill" id="statusPill">
+        <div class="pill-dot"></div>
+        <span id="statusText">Idle</span>
+      </div>
+      <button class="theme-btn" onclick="openSettings()" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06
+             a2 2 0 1 1-2.83 2.83l-.06-.06
+             a1.65 1.65 0 0 0-1.82-.33
+             1.65 1.65 0 0 0-1 1.51V21
+             a2 2 0 1 1-4 0v-.09
+             a1.65 1.65 0 0 0-1-1.51
+             1.65 1.65 0 0 0-1.82.33l-.06.06
+             a2 2 0 1 1-2.83-2.83l.06-.06
+             a1.65 1.65 0 0 0 .33-1.82
+             1.65 1.65 0 0 0-1.51-1H3
+             a2 2 0 1 1 0-4h.09
+             a1.65 1.65 0 0 0 1.51-1
+             1.65 1.65 0 0 0-.33-1.82l-.06-.06
+             a2 2 0 1 1 2.83-2.83l.06.06
+             a1.65 1.65 0 0 0 1.82.33H9
+             a1.65 1.65 0 0 0 1-1.51V3
+             a2 2 0 1 1 4 0v.09
+             a1.65 1.65 0 0 0 1 1.51
+             1.65 1.65 0 0 0 1.82-.33l.06-.06
+             a2 2 0 1 1 2.83 2.83l-.06.06
+             a1.65 1.65 0 0 0-.33 1.82V9
+             a1.65 1.65 0 0 0 1.51 1H21
+             a2 2 0 1 1 0 4h-.09
+             a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle light / dark mode">
+        <!-- moon = dark mode active -->
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <!-- sun = light mode active -->
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5" />
+          <line x1="12" y1="1" x2="12" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="23" />
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+          <line x1="1" y1="12" x2="3" y2="12" />
+          <line x1="21" y1="12" x2="23" y2="12" />
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ── Sidebar ── -->
+    <div class="sidebar">
+
+      <!-- Product config -->
+      <div class="sidebar-section">
+        <div class="section-label">Configuration</div>
+
+        <div class="field">
+          <label>Product name</label>
+          <input id="prod" type="text" value="SmartHMS" placeholder="Your product name" />
+        </div>
+
+        <div class="field">
+          <label>Post length (chars)</label>
+          <div class="len-row">
+            <input type="range" id="len" min="150" max="700" step="50" value="450"
+              oninput="document.getElementById('lenval').textContent=this.value" />
+            <span class="len-val" id="lenval">450</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Tone</label>
+          <select id="tone">
+            <option value="professional">Professional</option>
+            <option value="conversational">Conversational</option>
+            <option value="excited">Excited</option>
+            <option value="concise">Concise</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Emojis in post</label>
+          <div class="emoji-grid" id="emojiGrid">
+            <!-- healthcare & business -->
+            <div class="emoji-chip selected" data-emoji="🚀" title="Rocket">🚀</div>
+            <div class="emoji-chip selected" data-emoji="✅" title="Check">✅</div>
+            <div class="emoji-chip selected" data-emoji="💡" title="Idea">💡</div>
+            <div class="emoji-chip selected" data-emoji="🏥" title="Hospital">🏥</div>
+            <div class="emoji-chip selected" data-emoji="📊" title="Chart">📊</div>
+            <div class="emoji-chip" data-emoji="🔒" title="Security">🔒</div>
+            <div class="emoji-chip" data-emoji="⚡" title="Speed">⚡</div>
+            <div class="emoji-chip" data-emoji="🤝" title="Partnership">🤝</div>
+            <div class="emoji-chip" data-emoji="💰" title="Revenue">💰</div>
+            <div class="emoji-chip" data-emoji="🧠" title="AI">🧠</div>
+            <div class="emoji-chip" data-emoji="📱" title="Mobile">📱</div>
+            <div class="emoji-chip" data-emoji="🌐" title="Global">🌐</div>
+            <div class="emoji-chip" data-emoji="🎯" title="Target">🎯</div>
+            <div class="emoji-chip" data-emoji="📋" title="Records">📋</div>
+            <div class="emoji-chip" data-emoji="❤️" title="Care">❤️</div>
+          </div>
+          <div class="emoji-hint">Click to toggle · selected emojis will be used in the post</div>
+        </div>
+
+      </div>
+
+      <!-- File upload -->
+      <div class="sidebar-section">
+        <div class="section-label">Upload &amp; Select File</div>
+
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="fileInput" accept=".txt,.md,.json,.log,.csv" onchange="handleFilePick(event)" />
+          <div class="drop-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 16 12 12 8 16" />
+              <line x1="12" y1="12" x2="12" y2="21" />
+              <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" />
+            </svg>
+          </div>
+          <div class="drop-text"><strong>Drop file here</strong> or click to browse</div>
+          <div class="drop-types">.txt · .md · .json · .log · .csv</div>
+        </div>
+        <div class="upload-status" id="uploadStatus"></div>
+
+        <div class="section-label" style="margin-top:.5rem">Uploaded files</div>
+        <div class="file-list-wrap">
+          <div class="file-search-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input class="file-search" id="fileSearch" type="text" placeholder="Search files…"
+              oninput="filterFiles()" />
+          </div>
+          <div class="file-list" id="fileList">
+            <div class="no-files">No files yet</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generate -->
+      <div class="sidebar-footer">
+        <button class="gen-btn" id="genBtn" onclick="runAgent()">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          Generate Post
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ── Main ── -->
+    <div class="main">
+      <div class="tabs">
+        <div class="tab active" id="tab-log" onclick="switchTab('log')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="4 17 10 11 4 5" />
+            <line x1="12" y1="19" x2="20" y2="19" />
+          </svg>
+          Agent Log
+        </div>
+        <div class="tab" id="tab-post" onclick="switchTab('post')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M20.47 2H3.53A1.45 1.45 0 0 0 2 3.43V20.57A1.45 1.45 0 0 0 3.53 22H20.47A1.45 1.45 0 0 0 22 20.57V3.43A1.45 1.45 0 0 0 20.47 2z" />
+          </svg>
+          Post Preview
+        </div>
+      </div>
+
+      <div class="panels">
+
+        <!-- Log -->
+        <div class="panel active" id="panel-log">
+          <div class="log-box" id="logBox">
+            <div class="log-empty">Waiting — upload a file, select it, and hit Generate Post.</div>
+          </div>
+        </div>
+
+        <!-- Post -->
+        <div class="panel" id="panel-post">
+          <div class="post-empty" id="postEmpty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+            No post generated yet
+          </div>
+
+          <div id="postWrap" style="display:none;flex-direction:column;gap:1rem;padding:1.25rem">
+            <div class="published-toast" id="publishedToast">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Post published to LinkedIn successfully!
+            </div>
+
+            <div class="post-card">
+              <div class="post-header">
+                <div class="avatar" id="postAvatar">LI</div>
+                <div>
+                  <div class="post-name" id="postName">—</div>
+                  <div class="post-time">Generated by CrewAI · just now</div>
+                </div>
+              </div>
+              <div class="post-body" id="postBody"></div>
+
+              <!-- Edit textarea (hidden until Edit clicked) -->
+              <div class="post-edit-wrap" id="editWrap">
+                <textarea class="post-textarea" id="postTextarea" oninput="updateCharCount()"></textarea>
+                <div class="edit-meta">
+                  <span class="char-count" id="charCount">0 chars</span>
+                  <div class="edit-actions">
+                    <button class="cancel-btn" onclick="cancelEdit()">Cancel</button>
+                    <button class="save-btn" onclick="saveEdit()">Save changes</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="post-footer">
+                <span class="post-act">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z" />
+                    <path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+                  </svg>
+                  Like
+                </span>
+                <span class="post-act">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  Comment
+                </span>
+                <div class="action-row">
+                  <button class="edit-btn" id="editBtn" onclick="toggleEdit()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                    </svg>
+                    Edit
+                  </button>
+                  <button class="copy-btn" onclick="copyPost()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="9" width="13" height="13" rx="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    Copy
+                  </button>
+                  <button class="post-btn" id="postBtn" onclick="manualPublish()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="22" y1="2" x2="11" y2="13" />
+                      <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                    </svg>
+                    Post to LinkedIn
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- SETTINGS MODAL -->
+  <div class="settings-modal" id="settingsModal">
+    <div class="settings-card">
+
+      <div class="settings-header">
+        <h2>Settings</h2>
+        <button class="close-btn" onclick="closeSettings()">✕</button>
+      </div>
+
+      <div class="settings-body">
+
+        <div class="field">
+          <label>Model Provider</label>
+          <select id="provider">
+            <option value="groq">Groq</option>
+            <option value="gemini">Gemini</option>
+            <option value="openai">OpenAI</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Model Name</label>
+          <input type="text" id="modelName" />
+        </div>
+
+        <div class="field">
+          <label>Groq API Key</label>
+          <textarea id="groqKey"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Gemini API Key</label>
+          <textarea id="geminiKey"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Serper API Key</label>
+          <textarea id="serperKey"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Stability API Key</label>
+          <textarea id="stabilityKey"></textarea>
+        </div>
+
+        <div class="field">
+          <label>LinkedIn Client ID</label>
+          <input type="text" id="linkedinClientId" />
+        </div>
+
+        <div class="field">
+          <label>LinkedIn Client Secret</label>
+          <textarea id="linkedinSecret"></textarea>
+        </div>
+
+        <div class="field">
+          <label>LinkedIn Organization ID</label>
+          <input type="text" id="linkedinOrg" />
+        </div>
+
+        <div class="field">
+          <label>LinkedIn Access Token</label>
+          <textarea id="linkedinToken"></textarea>
+        </div>
+
+      </div>
+
+      <div class="settings-footer">
+        <button class="save-settings-btn" onclick="saveSettings()">
+          Save Settings
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // ── State ──────────────────────────────────────────────────────
+    let selectedFile = '';
+    let generatedPost = '';
+    let autoPost = false;
+    let abortCtrl = null;
+    let allFiles = [];   // cache for search filtering
+
+    // ── Helpers ────────────────────────────────────────────────────
+    function esc(t) {
+      return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // ── Emoji picker ───────────────────────────────────────────────
+    function initEmojiPicker() {
+      document.querySelectorAll('.emoji-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          chip.classList.toggle('selected');
+        });
+      });
+    }
+    function getSelectedEmojis() {
+      return [...document.querySelectorAll('.emoji-chip.selected')]
+        .map(c => c.dataset.emoji)
+        .join(' ');
+    }
+
+    function filterFiles() {
+      const q = document.getElementById('fileSearch').value.toLowerCase();
+      const filtered = q ? allFiles.filter(f => f.name.toLowerCase().includes(q)) : allFiles;
+      renderFileList(filtered);
+    }
+
+    function onAutoToggle() {
+      autoPost = document.getElementById('autoToggle').checked;
+      const badge = document.getElementById('autoBadge');
+      const postBtn = document.getElementById('postBtn');
+      badge.textContent = autoPost ? 'ON' : 'OFF';
+      badge.classList.toggle('on', autoPost);
+      postBtn.disabled = autoPost;
+      postBtn.title = autoPost ? 'Auto-post is ON — post goes live after generation' : '';
+    }
+
+    function switchTab(t) {
+      ['log', 'post'].forEach(x => {
+        document.getElementById('tab-' + x).classList.toggle('active', x === t);
+        document.getElementById('panel-' + x).classList.toggle('active', x === t);
+      });
+    }
+
+    function setStatus(state, text) {
+      const pill = document.getElementById('statusPill');
+      const dot = pill.querySelector('.pill-dot');
+      pill.className = 'status-pill show ' + state;
+      dot.className = 'pill-dot' + (state === 'running' ? ' pulse' : '');
+      document.getElementById('statusText').textContent = text;
+    }
+    function clearStatus() {
+      document.getElementById('statusPill').classList.remove('show');
+    }
+
+    function tagFor(text) {
+      if (/error|fail|exception/i.test(text)) return ['ltag-err', 'err'];
+      if (/✓|done|complete|finish/i.test(text)) return ['ltag-done', 'done'];
+      if (/tool|GET|POST|fetch|api/i.test(text)) return ['ltag-tool', 'tool'];
+      if (/agent|crew|analyst|copywriter|publisher|running/i.test(text)) return ['ltag-agent', 'agent'];
+      return ['ltag-info', 'info'];
+    }
+    function addLog(text) {
+      const box = document.getElementById('logBox');
+      const [cls, label] = tagFor(text);
+      const row = document.createElement('div');
+      row.className = 'log-row';
+      row.innerHTML = `<span class="ltag ${cls}">${label}</span><span class="ltext">${esc(text)}</span>`;
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    const dz = document.getElementById('dropZone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if (file) uploadFile(file);
+    });
+    function handleFilePick(e) {
+      if (e.target.files[0]) uploadFile(e.target.files[0]);
+    }
+
+    async function uploadFile(file) {
+      const status = document.getElementById('uploadStatus');
+      status.style.color = 'var(--muted)';
+      status.textContent = `Uploading ${file.name}…`;
+      const fd = new FormData();
+      fd.append('file', file);
+      try {
+        const res = await fetch('/upload', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (data.error) {
+          status.style.color = 'var(--red)';
+          status.textContent = data.error;
+          return;
+        }
+        status.style.color = 'var(--green)';
+        status.textContent = `✓ Uploaded: ${data.filename}`;
+        await loadFiles();
+        selectFile(data.filename);
+        setTimeout(() => { status.textContent = ''; }, 3000);
+      } catch (e) {
+        status.style.color = 'var(--red)';
+        status.textContent = 'Upload failed — is the server running?';
+      }
+    }
+
+    async function loadFiles() {
+      try {
+        const res = await fetch('/files');
+        const data = await res.json();
+        allFiles = data.files || [];
+        renderFileList(allFiles);
+      } catch {
+        allFiles = [];
+        renderFileList([]);
+      }
+    }
+
+    function renderFileList(files) {
+      const list = document.getElementById('fileList');
+      if (!files.length) {
+        list.innerHTML = '<div class="no-files">No files yet</div>';
+        return;
+      }
+      list.innerHTML = '';
+      files.forEach(f => {
+        const item = document.createElement('div');
+        item.className = 'file-item' + (f.name === selectedFile ? ' selected' : '');
+        item.dataset.name = f.name;
+        item.onclick = () => selectFile(f.name);
+        const size = f.size > 1024 ? (f.size / 1024).toFixed(1) + 'KB' : f.size + 'B';
+        item.innerHTML = `
+      <div class="file-item-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+      </div>
+      <span class="file-name" title="${esc(f.name)}">${esc(f.name)}</span>
+      <span class="file-size">${size}</span>`;
+        list.appendChild(item);
+      });
+    }
+
+    function selectFile(name) {
+      selectedFile = name;
+      document.querySelectorAll('.file-item').forEach(el => {
+        el.classList.toggle('selected', el.dataset.name === name);
+      });
+    }
+
+    // ── Generate ───────────────────────────────────────────────────
+    async function runAgent() {
+      if (abortCtrl) abortCtrl.abort();
+      abortCtrl = new AbortController();
+
+      if (!selectedFile) {
+        alert('Please select a file first.');
+        return;
+      }
+
+      const prod = document.getElementById('prod').value.trim() || 'SmartHMS';
+      const len = document.getElementById('len').value;
+      const tone = document.getElementById('tone').value;
+      const emojis = getSelectedEmojis();
+      const btn = document.getElementById('genBtn');
+
+      btn.disabled = true;
+      btn.innerHTML = '<div class="spinner"></div> Running…';
+      document.getElementById('logBox').innerHTML = '';
+      document.getElementById('postWrap').style.display = 'none';
+      document.getElementById('postEmpty').style.display = 'flex';
+      document.getElementById('publishedToast').classList.remove('show');
+      generatedPost = '';
+
+      setStatus('running', 'Agents running…');
+      switchTab('log');
+
+      try {
+        const res = await fetch('/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            product_name: prod,
+            selected_file: selectedFile,
+            post_length: len,
+            tone,
+            emojis,
+            auto_post: autoPost,
+          }),
+          signal: abortCtrl.signal,
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let buf = '';
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          const frames = buf.split('\n\n');
+          buf = frames.pop();
+
+          for (const frame of frames) {
+            let event = 'message', data = '';
+            for (const line of frame.split('\n')) {
+              if (line.startsWith('event:')) event = line.slice(6).trim();
+              if (line.startsWith('data:')) data = line.slice(5).trim();
+            }
+            data = data.replace(/\\n/g, '\n');
+
+            if (event === 'log') addLog(data);
+            else if (event === 'post') showPost(prod, data);
+            else if (event === 'published') {
+              document.getElementById('publishedToast').classList.add('show');
+              addLog('✓ Post published to LinkedIn automatically.');
+            }
+            else if (event === 'error') {
+              addLog('ERROR: ' + data);
+              setStatus('error', 'Error');
+            }
+            else if (event === 'status') {
+              if (data === 'done') setStatus('done', 'Done');
+              if (data === 'error') setStatus('error', 'Error');
+            }
+          }
+        }
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          addLog('ERROR: ' + err.message);
+          setStatus('error', 'Error');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M8 5v14l11-7z"/></svg> Generate Post`;
+      }
+    }
+
+    function showPost(prod, text) {
+      generatedPost = text;
+      const initials = prod.slice(0, 2).toUpperCase();
+      document.getElementById('postAvatar').textContent = initials;
+      document.getElementById('postName').textContent = prod;
+      document.getElementById('postBody').textContent = text;
+      document.getElementById('postBtn').disabled = autoPost;
+      document.getElementById('postEmpty').style.display = 'none';
+      const wrap = document.getElementById('postWrap');
+      wrap.style.display = 'flex';
+      wrap.style.flexDirection = 'column';
+      setTimeout(() => switchTab('post'), 350);
+    }
+
+    function copyPost() {
+      if (!generatedPost) return;
+      navigator.clipboard.writeText(generatedPost).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => {
+          btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy`;
+        }, 1500);
+      });
+    }
+
+    async function manualPublish() {
+      if (!generatedPost) return;
+      const btn = document.getElementById('postBtn');
+      btn.disabled = true;
+      btn.textContent = 'Publishing…';
+      try {
+        const res = await fetch('/publish', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ post_content: generatedPost }),
+        });
+        const data = await res.json();
+        if (data.error) {
+          alert('Publish failed: ' + data.error);
+          btn.disabled = false;
+          btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Post to LinkedIn`;
+        } else {
+          document.getElementById('publishedToast').classList.add('show');
+          btn.textContent = '✓ Published';
+          addLog('✓ ' + data.result);
+        }
+      } catch (e) {
+        alert('Publish error: ' + e.message);
+        btn.disabled = false;
+        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Post to LinkedIn`;
+      }
+    }
+
+    function toggleTheme() {
+      const isLight = document.documentElement.classList.toggle('light');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    }
+
+    window.onload = () => {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.add('light');
+      }
+      initEmojiPicker();
+      loadFiles();
+      document.getElementById('postBtn').disabled = false;
+    };
+
+    function toggleEdit() {
+      const wrap = document.getElementById('editWrap');
+      const btn = document.getElementById('editBtn');
+      const textarea = document.getElementById('postTextarea');
+
+      const isOpen = wrap.classList.contains('show');
+
+      if (isOpen) {
+        wrap.classList.remove('show');
+        btn.classList.remove('active');
+        btn.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+      Edit
+    `;
+        return;
+      }
+
+      textarea.value = generatedPost;
+      wrap.classList.add('show');
+      btn.classList.add('active');
+
+      btn.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+    Close
+  `;
+
+      updateCharCount();
+      textarea.focus();
+    }
+
+    function cancelEdit() {
+      document.getElementById('editWrap').classList.remove('show');
+
+      const btn = document.getElementById('editBtn');
+      btn.classList.remove('active');
+
+      btn.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+    </svg>
+    Edit
+  `;
+    }
+
+    function saveEdit() {
+      const textarea = document.getElementById('postTextarea');
+      const newText = textarea.value.trim();
+
+      if (!newText) {
+        alert('Post cannot be empty');
+        return;
+      }
+
+      generatedPost = newText;
+
+      document.getElementById('postBody').textContent = generatedPost;
+
+      cancelEdit();
+
+      addLog('✓ Post updated manually.');
+    }
+
+    function updateCharCount() {
+      const textarea = document.getElementById('postTextarea');
+      const counter = document.getElementById('charCount');
+
+      const len = textarea.value.length;
+
+      counter.textContent = `${len} chars`;
+
+      if (len > 3000) {
+        counter.classList.add('over');
+      } else {
+        counter.classList.remove('over');
+      }
+    }
+    function openSettings() {
+  document.getElementById('settingsModal').classList.add('show');
+  loadSettings();
+}
+
+function closeSettings() {
+  document.getElementById('settingsModal').classList.remove('show');
+}
+
+async function loadSettings() {
+  try {
+    const res = await fetch('/settings');
+    const data = await res.json();
+
+    document.getElementById('provider').value = data.provider || '';
+    document.getElementById('modelName').value = data.model || '';
+
+    document.getElementById('groqKey').value = data.GROQ_API_KEY || '';
+    document.getElementById('geminiKey').value = data.GEMINI_API_KEY || '';
+    document.getElementById('serperKey').value = data.SERPER_API_KEY || '';
+    document.getElementById('stabilityKey').value = data.STABILITY_API_KEY || '';
+
+    document.getElementById('linkedinClientId').value = data.LINKEDIN_CLIENT_ID || '';
+    document.getElementById('linkedinSecret').value = data.LINKEDIN_CLIENT_SECRET || '';
+    document.getElementById('linkedinOrg').value = data.LINKEDIN_ORGANIZATION_ID || '';
+    document.getElementById('linkedinToken').value = data.LINKEDIN_ACCESS_TOKEN || '';
+
+  } catch(e) {
+    alert('Failed to load settings');
+  }
+}
+
+async function saveSettings() {
+
+  const payload = {
+    provider: document.getElementById('provider').value,
+    model: document.getElementById('modelName').value,
+
+    GROQ_API_KEY: document.getElementById('groqKey').value,
+    GEMINI_API_KEY: document.getElementById('geminiKey').value,
+    SERPER_API_KEY: document.getElementById('serperKey').value,
+    STABILITY_API_KEY: document.getElementById('stabilityKey').value,
+
+    LINKEDIN_CLIENT_ID: document.getElementById('linkedinClientId').value,
+    LINKEDIN_CLIENT_SECRET: document.getElementById('linkedinSecret').value,
+    LINKEDIN_ORGANIZATION_ID: document.getElementById('linkedinOrg').value,
+    LINKEDIN_ACCESS_TOKEN: document.getElementById('linkedinToken').value
+  };
+
+  const res = await fetch('/settings', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  });
+
+  const data = await res.json();
+
+  if(data.success){
+    alert('Settings saved');
+    closeSettings();
+  } else {
+    alert(data.error || 'Failed');
+  }
+}
+  </script>
+
+</body>
+
+</html>
